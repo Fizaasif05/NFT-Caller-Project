@@ -2,9 +2,9 @@
 pragma solidity ^0.8.19;
 
 import {Script, console} from "forge-std/Script.sol";
-import {DevOpsTools} from "foundry-devops/src/DevOpsTools.sol";
 import {BasicNft} from "../src/BasicNft.sol";
-import {MoodNft} from "../src/MoodNft.sol";
+import {MoodNFTS} from "../src/MoodNFTS.sol";
+import {DevOpsTools} from "foundry-devops/src/DevOpsTools.sol";
 
 contract MintBasicNft is Script {
     string public constant PUG_URI =
@@ -30,7 +30,7 @@ contract MintMoodNft is Script {
 
     function mintNftOnContract(address moodNftAddress) public {
         vm.startBroadcast();
-        MoodNft(moodNftAddress).mintNft();
+        MoodNFTS(moodNftAddress).mintNFTS{value: 0.01 ether}();
         vm.stopBroadcast();
     }
 }
@@ -45,7 +45,7 @@ contract FlipMoodNft is Script {
 
     function flipMoodNft(address moodNftAddress) public {
         vm.startBroadcast();
-        MoodNft(moodNftAddress).flipMood(TOKEN_ID_TO_FLIP);
+        MoodNFTS(moodNftAddress).flipMood(TOKEN_ID_TO_FLIP);
         vm.stopBroadcast();
     }
 }
