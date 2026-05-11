@@ -12,13 +12,21 @@ contract MoodNFTSCaller {
     // 🔥 low level call
     function mintViaCall() public payable {
 
-        (bool success, ) = nftContract.call{value: msg.value}(
-            abi.encodeWithSignature("mintNFTS()")
-        );
+    uint256 beforeBalance = address(this).balance - msg.value;
 
-        require(success, "Mint failed");
+    (bool success, ) = nftContract.call{value: msg.value}(
+        abi.encodeWithSignature("mintNFTS()")
+    );
+
+    require(success, "Mint failed");
+
+    uint256 refund = address(this).balance - beforeBalance;
+
+    if(refund > 0){
+        payable(msg.sender).transfer(refund);
     }
+}
 
-    // ✅ receive refund ETH
+    // ✅ receive ETH
     receive() external payable {}
 }

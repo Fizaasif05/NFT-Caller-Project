@@ -64,7 +64,7 @@ contract MoodNFTS is ERC721, Ownable {
     }
 
     // mint NFT
-    _mint(tx.origin, s_tokenCounter);
+    _mint(msg.sender, s_tokenCounter);
     s_tokenIdToMood[s_tokenCounter] = Mood.HAPPY;
     s_tokenCounter++;
 
